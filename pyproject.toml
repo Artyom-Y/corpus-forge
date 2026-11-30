@@ -1,0 +1,18 @@
+[project]
+name = "your-package-name"
+version = "0.1.0"
+
+[tool.semantic_release]
+version_toml = [
+    "pyproject.toml:project.version",
+]
+# Optional: also update __version__ in your package's __init__.py
+version_variables = [
+    "src/your_package/__init__.py:__version__",
+]
+branch = "main"
+build_command = "pip install build && python -m build"
+
+[tool.semantic_release.branches.main]
+match = "main"
+prerelease = false
